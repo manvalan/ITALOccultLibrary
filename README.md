@@ -101,6 +101,13 @@ ioccultcalc --asteroid 9091 --jd-start 2461399.0 --duration 1.0 --min-moon-dist 
 (`ioccultcalc_setup.py --packages`). The output is in Occult4's XML format, described in
 [`docs/FORMATS.md`](docs/FORMATS.md).
 
+## Coming soon
+
+**Binary asteroid candidates from Gaia.** A satellite makes its primary's photocentre wobble, and
+Gaia's astrometry can show it as a periodic signal in the orbit-fit residuals. Gaia DR4 publishes
+718 such candidates. Planned: flag occultations by candidate binaries in the search output, then
+detect candidates with AstDyn itself from Gaia DR4 epoch astrometry. Not in this release.
+
 ## Documentation
 
 | Document | Content |

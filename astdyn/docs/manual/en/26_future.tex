@@ -296,6 +296,20 @@ struct RadarObservation {
     \item Light-time and aberration at $\mu$as level
 \end{itemize}
 
+\subsection{Binary Asteroid Candidates from Gaia (coming soon)}
+
+\textbf{Status}: Coming soon. Not implemented in this release.
+
+A satellite makes the photocentre of its primary move periodically. Gaia's along-scan astrometry can reveal this wobble as a periodic signal in the orbit-fit residuals. Gaia DR4 (66 months of data) publishes 718 binary asteroid candidates found this way, and the GaiaMoons search on the Gaia FPR (Liberato et al., A\&A 711, A299, 2026) lists 343.
+
+\textbf{Planned}, in two steps:
+\begin{enumerate}
+    \item Read the published candidate lists and flag occultations by candidate binaries in the search output, to help plan observations that cover the region around the primary.
+    \item Detect candidates with AstDyn itself: orbit fit to Gaia DR4 epoch astrometry with its full covariance, along-scan residuals, generalised Lomb-Scargle periodogram, Monte Carlo significance and false-discovery-rate control, following the published method; validated against the DR4 list.
+\end{enumerate}
+
+\textbf{Limitation}: the wobble gives the period and amplitude of the photocentre motion, not the position of the satellite. Occultations remain the way to confirm a satellite.
+
 \section{Web Service / Cloud Deployment}
 
 \subsection{RESTful API}
