@@ -1,0 +1,23 @@
+#ifndef ASTDYN_VERSION_HPP
+#define ASTDYN_VERSION_HPP
+
+#define ASTDYN_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define ASTDYN_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define ASTDYN_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#ifndef ASTDYN_VERSION_PATCH
+#define ASTDYN_VERSION_PATCH 0
+#endif
+#define ASTDYN_VERSION_STRING "@PROJECT_VERSION@"
+
+namespace astdyn {
+
+struct Version {
+    static constexpr int major = ASTDYN_VERSION_MAJOR;
+    static constexpr int minor = ASTDYN_VERSION_MINOR;
+    static constexpr int patch = ASTDYN_VERSION_PATCH;
+    static constexpr const char* string = ASTDYN_VERSION_STRING;
+};
+
+} // namespace astdyn
+
+#endif // ASTDYN_VERSION_HPP

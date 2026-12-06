@@ -1,0 +1,55 @@
+cmake_minimum_required(VERSION 3.15)
+
+# Unified AstDyn Unit Tests
+add_executable(astdyn_unit_tests
+    test_constants.cpp
+    test_types.cpp
+    test_time.cpp
+    test_utils.cpp
+    test_coordinates.cpp
+    test_reference_frames.cpp
+    test_jacobians.cpp
+    test_propagation.cpp
+    test_astdyn_engine.cpp
+    test_rigorous_validation.cpp
+    test_integrator_comparative.cpp
+    test_occultation.cpp
+    test_occelmnt_occult4.cpp
+    test_gaia_to_johnson.cpp
+    test_riduzione_osservazioni.cpp
+    test_asteroid_perturbations.cpp
+    test_kepler_solver.cpp
+    test_stt.cpp
+    test_nbody_frame.cpp
+    test_force_field_gradient.cpp
+    test_frame_types.cpp
+    test_external_validation.cpp
+    test_light_deflection.cpp
+    test_horizons_client.cpp
+    test_eq1_parser.cpp
+    test_perturber_selection.cpp
+    test_occultation_filters.cpp
+    test_dut1.cpp
+    test_rwo_parser.cpp
+    test_nongravitational.cpp
+    test_celestial_to_terrestrial_erfa.cpp
+)
+
+target_link_libraries(astdyn_unit_tests
+    PRIVATE
+        astdyn
+        GTest::gtest
+        GTest::gtest_main
+)
+target_compile_definitions(astdyn_unit_tests PRIVATE ASTDYN_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
+if(ASTDYN_BUILD_CATALOG)
+    target_link_libraries(astdyn_unit_tests PRIVATE astdyn_catalog)
+endif()
+
+gtest_discover_tests(astdyn_unit_tests)
+
+# Development tool, built only with the development tools and where its source is present.
+if(ASTDYN_BUILD_DEVELOPMENT_TOOLS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../tools/fetch_horizons_vectors.cpp")
+    add_executable(fetch_horizons_vectors ../tools/fetch_horizons_vectors.cpp)
+    target_link_libraries(fetch_horizons_vectors PRIVATE astdyn curl)
+endif()

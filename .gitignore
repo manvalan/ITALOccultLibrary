@@ -1,0 +1,47 @@
+# Build artifacts
+build/
+bin/
+lib/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+dump_spk
+
+# JPL Ephemerides
+*.bsp
+
+# Occultation Outputs (Temporary test files)
+*.svg
+*.kml
+*.xml
+!astdyn/docs/*.xml
+!astdyn/benchmarks/data/*.xml
+
+# IDE and System files
+.vscode/
+.DS_Store
+*.swp
+*.user
+*.log
+astdyn/benchmark_extended_results/
+astdyn/benchmarks/results/
+astdyn/od_benchmark_log.txt
+astdyn/benchmark_output*.log
+astdyn.tgz
+cmake_output.txt
+*.csv
+results_*/
+ephemerides/
+build/
+*.orig
+*.rej
+*.orig
+*.rej
+.DS_Store
+
+# Scorie macOS "* 2" (duplicati da iCloud/Finder)
+* 2
+* 2.*
+*\ 2
