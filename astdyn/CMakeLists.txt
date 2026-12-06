@@ -91,13 +91,18 @@ find_package(Eigen3 3.4 QUIET)
 if(NOT Eigen3_FOUND)
     message(STATUS "Eigen3 not found, fetching from GitLab...")
     include(FetchContent)
+    # Header-only: only the sources are fetched. A SOURCE_SUBDIR without CMakeLists.txt keeps
+    # Eigen's own build out, which would otherwise register its 926 tests (never built) in ctest.
     FetchContent_Declare(
         Eigen3
         GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
         GIT_TAG 3.4.0
         GIT_SHALLOW TRUE
+        SOURCE_SUBDIR headers-only-no-build
     )
     FetchContent_MakeAvailable(Eigen3)
+    add_library(Eigen3::Eigen INTERFACE IMPORTED GLOBAL)
+    set_target_properties(Eigen3::Eigen PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${eigen3_SOURCE_DIR}")
 endif()
 
 # Find Boost (filesystem, program_options, date_time)
